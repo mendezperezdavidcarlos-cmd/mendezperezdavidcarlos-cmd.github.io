@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DUND · Menú</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Bagel+Fat+One&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero"><h1 class="logo">DUND<sup>®</sup></h1><p>Elige una bebida y mírala armarse.</p></header>
+<div class="wrap">
+<section class="stage" aria-live="polite">
+ <div class="bb" id="bb"></div>
+ <div class="scene"><div class="walker"><i class="ch t"></i><i class="ch l"></i><i class="ch r"></i></div>
+  <svg id="cup" viewBox="0 0 240 340" role="img" aria-label="Vaso armándose con los ingredientes de la bebida">
+   <defs><clipPath id="cl"><polygon points="40,70 200,70 176,324 64,324"/></clipPath></defs><defs id="GD"></defs>
+   <path d="M40 70 L200 70 L176 314 Q175 324 164 324 L76 324 Q65 324 64 314 Z" fill="var(--glass)"/>
+   <g id="L" clip-path="url(#cl)"></g>
+   <g id="T" color="var(--navy)"></g>
+   <path id="out" d="M40 70 L200 70 L176 314 Q175 324 164 324 L76 324 Q65 324 64 314 Z" fill="none" stroke="var(--navy)" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M58 100 L70 270" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/>
+<text x="120" y="222" text-anchor="middle" font-family="'Bagel Fat One',Archivo,sans-serif" font-size="38" fill="var(--brown)">DUND<tspan font-family="Jost,sans-serif" font-size="11" dy="-18">®</tspan></text>
+<g id="lidS"><path d="M62 66 Q64 36 96 34 L150 34 Q180 36 182 66Z" fill="var(--glass)" stroke="var(--navy)" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="40" rx="13" ry="3.5" fill="none" stroke="var(--navy)" stroke-width="2.5"/><rect x="30" y="62" width="180" height="16" rx="8" fill="var(--glass)" stroke="var(--navy)" stroke-width="4"/></g>
+<g id="lidF" style="display:none"><path d="M50 66 Q50 14 120 14 Q190 14 190 66Z" fill="var(--glass)" stroke="var(--navy)" stroke-width="4" stroke-linejoin="round"/><rect x="30" y="62" width="180" height="16" rx="8" fill="var(--glass)" stroke="var(--navy)" stroke-width="4"/></g>
+</svg>
+<svg id="dish" viewBox="0 0 240 340" style="display:none" role="img" aria-label="Plato armándose con los ingredientes"><g id="DK"></g><g id="DT" color="var(--navy)"></g><g id="DB"></g></svg></div>
+<div class="ground"></div>
+ <ol id="st"></ol>
+ <h3 id="nm"></h3><div class="pr" id="pr"></div>
+ <div class="oc"><div class="sz" id="sz"><button data-s="12" class="on">12 oz</button><button data-s="16">16 oz</button></div><div class="qty"><button id="qm" aria-label="Quitar uno">−</button><b id="qn">1</b><button id="qp" aria-label="Agregar uno">+</button></div><button class="add" id="add">Agregar al carrito</button></div>
+</section>
+<main id="menu"></main>
+</div>
+<button class="fab" id="fab">Mi pedido · <span id="fc">0</span></button>
+<aside class="cart" id="cart" aria-label="Tu pedido"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Tu pedido</h2><button id="cx">Cerrar</button></div>
+<div id="ci"></div><div class="tot"><span>Total</span><span id="tt">$0.00</span></div>
+<input id="cn" placeholder="Tu nombre"><textarea id="cno" rows="2" placeholder="Notas (sin azúcar, leche de almendra…)"></textarea>
+<button id="pay">Pagar en línea</button><button id="snd">Enviar pedido por WhatsApp</button><small id="msg"></small>
+<section class="pm" id="pm"><h2>Pagar por transferencia</h2><div class="tot"><span>Monto a transferir</span><span id="pt"></span></div><div id="pb"></div>
+<p>Si deseas que tu pedido esté preparado y solo pasar a recogerlo, es necesario realizar tu pago <b>antes de ordenar</b>. Después de transferir, envía tu comprobante por WhatsApp junto con tu pedido.</p>
+<button id="pw">Ya pagué · Enviar comprobante por WhatsApp</button><button id="pk">Volver a mi pedido</button><small id="pmsg"></small></section></aside>
+<footer class="foot">@DUND-COFFE</footer>
+<script src="app1.js"></script><script src="app2.js"></script></body></html>
