@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta de lealtad · Diamond’s Barber Studios</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%8E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#ece9e4; --fg:#111; --muted:#6b6862; --sheet:#fff; --line:#d6d2cb;
+--ink:#050505; --silver:#d9dde3; --silver2:#8f959e;
+box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+--disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#f2f2f2;--muted:#9a9a9a;--sheet:#141414;--line:#2a2a2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--fg:#f2f2f2;--muted:#9a9a9a;--sheet:#141414;--line:#2a2a2a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--body);display:flex;justify-content:center;padding:28px 18px 48px}
+main{width:100%;max-width:420px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.top img{width:44px;height:44px;filter:invert(var(--inv,1))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top img{filter:none}}
+:root[data-theme="dark"] .top img{filter:none}
+.top b{font:700 22px/1 var(--disp);letter-spacing:.08em;display:block}
+.top span{font-size:13px;color:var(--muted)}
+.stage{perspective:900px}
+.card{position:relative;border-radius:22px;padding:24px 20px 20px;color:#f4f4f4;overflow:hidden;
+background:radial-gradient(120% 90% at 85% 0%,#232428 0%,#0a0a0b 55%,#000 100%);
+box-shadow:0 30px 60px -28px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.09);
+transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;
+animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.13) 48%,transparent 60%);
+transform:translateX(-120%);animation:sheen 5.5s 1.2s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.mark{position:absolute;right:-46px;top:-40px;width:190px;opacity:.07;pointer-events:none}
+.who{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px;position:relative}
+.who h1{margin:0;font:600 30px/1 var(--disp);letter-spacing:.04em}
+.who small{color:#a7abb2;font-size:12px}
+.name{background:none;border:0;border-bottom:1px dashed #555;color:#fff;font:600 24px/1.1 var(--disp);letter-spacing:.04em;width:100%;padding:2px 0;outline:none}
+.name:focus{border-bottom-color:var(--silver)}
+.name::placeholder{color:#777}
+.num{font:500 12px var(--body);color:#8d9199;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+.slot{aspect-ratio:1;border-radius:14px;border:1px dashed #3a3c41;display:grid;place-items:center;position:relative;overflow:hidden;background:rgba(255,255,255,.02)}
+.slot img{width:150%;max-width:none;opacity:.12}
+.slot.on{border:1px solid #c9ced6;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.14),rgba(255,255,255,.02))}
+.slot.on img{opacity:1}
+.slot.new img{animation:stamp .75s cubic-bezier(.2,1.4,.3,1) both}
+.slot.new::before{content:"";position:absolute;inset:0;border-radius:14px;border:2px solid #fff;animation:ring .9s ease-out both}
+@keyframes stamp{0%{transform:scale(3.4) rotate(-18deg);opacity:0}55%{transform:scale(.88) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.slot i{position:absolute;bottom:3px;font:500 9px var(--body);color:#9aa0a8;font-style:normal}
+.prog{margin:18px 0 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#b8bcc3;position:relative}
+.bar{height:3px;background:#222;border-radius:3px;margin-top:8px;overflow:hidden;position:relative}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--silver2),#fff);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.win{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:linear-gradient(120deg,#f4f4f4,#b9bec6);color:#050505;font:600 17px/1.2 var(--disp);letter-spacing:.04em;position:relative}
+.done .win{display:block;animation:rise .6s both}
+.actions{margin-top:22px;display:grid;gap:10px}
+button.main{appearance:none;border:0;border-radius:14px;padding:16px;font:600 17px var(--disp);letter-spacing:.08em;cursor:pointer;background:var(--fg);color:var(--bg);transition:transform .15s}
+button.main:active{transform:scale(.97)}
+button.ghost{appearance:none;background:none;border:0;color:var(--muted);font:500 13px var(--body);padding:8px;cursor:pointer;text-decoration:underline}
+button:focus-visible,input:focus-visible{outline:2px solid #8aa4ff;outline-offset:2px}
+.how{margin-top:26px;color:var(--muted);font-size:14px;max-width:44ch}
+.how p{margin:0 0 6px}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.veil.open{display:flex}
+.sheet{width:100%;max-width:420px;background:var(--sheet);border-radius:22px 22px 0 0;padding:24px 22px calc(26px + env(safe-area-inset-bottom,0px));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet h2{margin:0 0 4px;font:600 24px var(--disp);letter-spacing:.05em}
+.sheet p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.sheet input{width:100%;text-align:center;font:600 28px var(--body);letter-spacing:.6em;padding:12px 0 12px .6em;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.sheet.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{min-height:20px;margin:10px 0;font-size:13px;color:#c0392b;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img data-l alt="Logo de Diamond’s Barber Studios"><div><b>DIAMOND’S</b><span>Barber Studios</span></div></div>
+<div class="stage" id="stage">
+<section class="card" id="card" aria-label="Tarjeta de lealtad">
+<img class="mark" data-l alt="">
+<div class="who">
+<div style="flex:1"><small>Tarjeta de</small>
+<input class="name" id="name" maxlength="22" placeholder="Escribe tu nombre" aria-label="Tu nombre" autocomplete="off"></div>
+<span class="num" id="num"></span>
+</div>
+<div class="grid" id="grid"></div>
+<div class="prog"><span id="count"></span><span id="left"></span></div>
+<div class="bar"><div id="fill"></div></div>
+<div class="win" id="win"></div>
+</section>
+</div>
+<div class="actions">
+<button class="main" id="stampBtn">SELLAR VISITA</button>
+<button class="ghost" id="redeemBtn" hidden>Canjear premio</button>
+</div>
+<div class="how">
+<p>Guarda este enlace en tu teléfono. En cada corte, tu barbero te sella la tarjeta con su código.</p>
+<p id="rule"></p>
+<p>En iPhone: toca Compartir y elige “Añadir a pantalla de inicio” para abrirla como una app.</p>
+</div>
+</main>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="st">
+<div class="sheet" id="sheet">
+<h2 id="st">Código del barbero</h2>
+<p id="sp">Pídele a tu barbero que escriba su código para sellar tu visita.</p>
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Código de 4 dígitos">
+<div class="msg" id="msg" role="alert"></div>
+<button class="main" id="ok" style="width:100%">CONFIRMAR</button>
+<button class="ghost" id="cancel" style="width:100%">Cancelar</button>
+</div>
+</div>
+<script>
+const CFG = { TOTAL: 8, PIN: "0991", REWARD: "Corte gratis", COOLDOWN_H: 6 };
+const LOGO = "data:image/png;base64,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";
+document.querySelectorAll("img[data-l]").forEach(i=>i.src=LOGO);
+const KEY = "dbs-loyalty-v1";
+const $ = id => document.getElementById(id);
+let mem = null;
+const load = () => { try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {} return mem; };
+const save = s => { mem = s; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+let S = load() || { id: "DBS-" + String(Math.floor(1000 + Math.random() * 9000)), name: "", stamps: [], redeemed: 0 };
+save(S);
+const fmt = t => new Date(t).toLocaleDateString("es-MX", { day: "2-digit", month: "short" }).replace(".", "");
+let mode = "stamp", lastNew = -1;
+function render() {
+const n = S.stamps.length, T = CFG.TOTAL;
+$("name").value = S.name; $("num").textContent = S.id;
+$("grid").innerHTML = "";
+for (let i = 0; i < T; i++) {
+const d = document.createElement("div");
+d.className = "slot" + (i < n ? " on" : "") + (i === lastNew ? " new" : "");
+d.innerHTML = '<img alt="" src="' + LOGO + '">' + (i < n ? "<i>" + fmt(S.stamps[i]) + "</i>" : "");
+$("grid").appendChild(d);
+}
+$("count").textContent = n + " de " + T + " visitas";
+$("left").textContent = n >= T ? "Tarjeta completa" : "Te faltan " + (T - n);
+requestAnimationFrame(() => $("fill").style.width = (n / T * 100) + "%");
+const full = n >= T;
+$("card").classList.toggle("done", full);
+$("win").textContent = "Ganaste: " + CFG.REWARD;
+$("stampBtn").hidden = full; $("redeemBtn").hidden = !full;
+$("rule").textContent = "Al completar " + T + " visitas ganas: " + CFG.REWARD.toLowerCase() + ".";
+document.title = "Tarjeta de lealtad · " + (S.name || "Diamond’s Barber Studios");
+}
+function openSheet(m) {
+mode = m;
+$("st").textContent = m === "stamp" ? "Código del barbero" : "Canjear premio";
+$("sp").textContent = m === "stamp" ? "Pídele a tu barbero que escriba su código para sellar tu visita." : "El barbero escribe su código para entregar tu premio y reiniciar la tarjeta.";
+$("pin").value = ""; $("msg").textContent = "";
+$("veil").classList.add("open"); setTimeout(() => $("pin").focus(), 80);
+}
+const closeSheet = () => $("veil").classList.remove("open");
+function confirmPin() {
+if ($("pin").value !== CFG.PIN) {
+$("msg").textContent = "Código incorrecto. Inténtalo de nuevo.";
+$("sheet").classList.remove("shake"); void $("sheet").offsetWidth; $("sheet").classList.add("shake");
+$("pin").value = ""; return;
+}
+if (mode === "stamp") {
+const last = S.stamps[S.stamps.length - 1];
+if (last && Date.now() - last < CFG.COOLDOWN_H * 3600e3) {
+$("msg").textContent = "Esta visita ya tiene sello. Vuelve en tu próximo corte."; return;
+}
+S.stamps.push(Date.now()); lastNew = S.stamps.length - 1;
+if (navigator.vibrate) navigator.vibrate(40);
+} else { S.stamps = []; S.redeemed++; lastNew = -1; }
+save(S); closeSheet(); render();
+}
+$("stampBtn").onclick = () => openSheet("stamp");
+$("redeemBtn").onclick = () => openSheet("redeem");
+$("ok").onclick = confirmPin; $("cancel").onclick = closeSheet;
+$("pin").addEventListener("keydown", e => { if (e.key === "Enter") confirmPin(); });
+$("veil").addEventListener("click", e => { if (e.target === $("veil")) closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+$("name").addEventListener("input", e => { S.name = e.target.value; save(S); document.title = "Tarjeta de lealtad · " + (S.name || "Diamond’s Barber Studios"); });
+const st = $("stage");
+st.addEventListener("pointermove", e => {
+const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+$("card").style.setProperty("--ry", (x * 10) + "deg"); $("card").style.setProperty("--rx", (-y * 8) + "deg");
+});
+st.addEventListener("pointerleave", () => { $("card").style.setProperty("--rx", "0deg"); $("card").style.setProperty("--ry", "0deg"); });
+render();
+const hashGo = () => { if (location.hash === "#sellar" && S.stamps.length < CFG.TOTAL) openSheet("stamp"); };
+addEventListener("hashchange", hashGo); hashGo();
+</script>
+</body>
+</html>
