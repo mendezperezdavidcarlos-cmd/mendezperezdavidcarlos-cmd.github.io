@@ -1,5 +1,5 @@
 // Opciones de bebida: dulzura y tipo de leche (con costo extra)
-const SW=['Sin azúcar','Medio','Muy dulce'],MK=[['Leche entera',0],['Leche de almendra',15],['Leche de coco',10],['Leche de soya',15]];
+const SW=['Sin azúcar','Medio','Muy dulce'],MK=[['Leche entera',0],['Leche deslactosada',0],['Leche de almendra',15],['Leche de coco',10],['Leche de soya',15]];
 let dz=1,lc=0,last=null;
 {const s=document.createElement('style');s.textContent=`.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}.og{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}.og small{width:100%;opacity:.75;font-size:.85rem}.og button{font:500 .9rem Jost,sans-serif;color:var(--brown);background:none;border:2px solid var(--navy);border-radius:99px;padding:4px 12px;cursor:pointer}.og button.on{background:var(--brown);color:var(--cream)}`;document.head.appendChild(s);
 const o=document.createElement('div');o.className='opts';o.id='opts';$('.oc').before(o);
@@ -19,4 +19,9 @@ $('#add').onclick=()=>{const f=cur.food,s=f?0:sz,o=opt(f,cur.n,dz,lc),e=extra(f,
 const go=(txt,out)=>{if(WA)open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');else(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>out.textContent='Mensaje copiado. Aún falta configurar el WhatsApp de la cafetería.',()=>out.textContent=txt)};
 $('#snd').onclick=()=>{const nm=$('#cn').value.trim();if(!nm){$('#cn').focus();$('#cn').placeholder='Escribe tu nombre para el pedido';return}const{t,m}=sum(),no=$('#cno').value.trim();go([`Hola, soy ${nm}. Quiero hacer este pedido en DUND:`,...cart.map(x=>'• '+ln2(x)),m?'Total: por confirmar':'Total: '+M(t),no&&'Notas: '+no].filter(Boolean).join('\n'),$('#msg'))};
 $('#pw').onclick=()=>{const nm=$('#cn').value.trim(),{t,m}=sum(),no=$('#cno').value.trim();go([`Hola, soy ${nm}. Ya realicé el pago por transferencia de ${m?'mi pedido':M(t)} y te comparto mi comprobante. Mi pedido en DUND:`,...cart.map(x=>'• '+ln2(x)),no&&'Notas: '+no].filter(Boolean).join('\n'),$('#pmsg'))};
+const CUENTA={banco:'',titular:'Carlos David Méndez Pérez',numero:'5428785139230063',etiqueta:'Número de tarjeta / cuenta'},fmt=v=>v.replace(/(.{4})/g,'$1 ').trim();
+$('#pay').onclick=()=>{const{t,m}=sum(),nm=$('#cn').value.trim();if(!nm){$('#cn').focus();$('#cn').placeholder='Escribe tu nombre para el pedido';return}
+ $('#pm').classList.add('open');$('#pt').textContent=m?'Por confirmar':M(t);$('#pmsg').textContent='';
+ $('#pb').innerHTML=(CUENTA.banco?`<div><small>Banco</small><b>${CUENTA.banco}</b></div>`:'')+`<div><small>Titular</small><b>${CUENTA.titular}</b></div><div><small>${CUENTA.etiqueta}</small><b>${fmt(CUENTA.numero)}</b><button id="cp">Copiar número</button></div>`};
+$('#pb').onclick=e=>{if(e.target.id=='cp'){(navigator.clipboard?navigator.clipboard.writeText(CUENTA.numero):Promise.reject()).then(()=>e.target.textContent='Número copiado',()=>e.target.textContent=fmt(CUENTA.numero))}};
 upd();draw();
