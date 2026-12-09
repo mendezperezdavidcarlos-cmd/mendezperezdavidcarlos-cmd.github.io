@@ -24,4 +24,8 @@ $('#pay').onclick=()=>{const{t,m}=sum(),nm=$('#cn').value.trim();if(!nm){$('#cn'
  $('#pm').classList.add('open');$('#pt').textContent=m?'Por confirmar':M(t);$('#pmsg').textContent='';
  $('#pb').innerHTML=(CUENTA.banco?`<div><small>Banco</small><b>${CUENTA.banco}</b></div>`:'')+`<div><small>Titular</small><b>${CUENTA.titular}</b></div><div><small>${CUENTA.etiqueta}</small><b>${fmt(CUENTA.numero)}</b><button id="cp">Copiar número</button></div>`};
 $('#pb').onclick=e=>{if(e.target.id=='cp'){(navigator.clipboard?navigator.clipboard.writeText(CUENTA.numero):Promise.reject()).then(()=>e.target.textContent='Número copiado',()=>e.target.textContent=fmt(CUENTA.numero))}};
+{const s=document.createElement('style');s.textContent='#menu{order:-1}';document.head.appendChild(s)}
+const mixc=(c,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-t)+255*t).toString(16).padStart(2,'0')).join('');
+D.find(g=>g[0]=='Frappes')[2].forEach(it=>{it[1]=it[1].flatMap(x=>x[1]=='Frappé'?[['f','Leche',mixc(x[2],.2),x[3]/2],['f','Hielo molido',x[2],x[3]/2]]:[x])});
+{const lim=()=>$('#st').querySelectorAll('li').forEach(li=>{if(/^(Vaso|Tapa|Tapa y popote|Plato|Bowl)$/.test(li.textContent))li.remove()});new MutationObserver(lim).observe($('#st'),{childList:true});lim()}
 upd();draw();
