@@ -24,8 +24,7 @@ const D=[
 ['Extras',null,[
 ['Ensaladas',[['v','Lechuga','#7DBB4B'],['o','Tomate','#E5503F'],['r','Pollo','#F0CF9A'],['a','Aguacate','#B7CF6B'],['z','Aderezo','#FFF7EA']],'sa','Ensalada'],
 ['Sándwich',[['b','Pan','#E3B16B',24],['l','Lechuga','#7DBB4B',14],['m','Tomate','#E5503F',12,122],['m','Pollo','#F0CF9A',16],['b','Pan','#E3B16B',22],['m','Queso','#F6C945',8,146],['l','Lechuga','#7DBB4B',14],['b','Pan','#E3B16B',26]],'sw','Club Sándwich'],
-['Roles minis',[['b','Masa','#E8B96E',14,104],['m','Canela y azúcar','#B5651D',6,96],['b','Masa','#E8B96E',14,104],['m','Glaseado','#FFF6E5',7,108]],'pi','Roles minis'],
-['Roles de canela',[['b','Masa','#E8B96E',20,136],['m','Canela y azúcar','#B5651D',8,126],['b','Masa','#E8B96E',20,136],['m','Glaseado','#FFF6E5',9,140]],'pi','Roles de canela'],
+['Roles de canela glaseados',[['b','Masa','#E8B96E',20,136],['m','Canela y azúcar','#B5651D',8,126],['b','Masa','#E8B96E',20,136],['m','Glaseado','#FFF6E5',9,140]],'pi','Roles de canela glaseados'],
 ['Panqué de chocolate',[['b','Panqué de chocolate','#5A3220',34,136],['m','Betún de chocolate','#3A2018',9,140]],'pi','Panqué de chocolate']]]];
 const FIG={s:`<div class="fig s"><i class="ch"></i><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>`,p:`<div class="fig p"><i class="ch"></i><b class="eye" style="left:47%;top:57.8%"></b><b class="eye" style="left:54%;top:53.7%"></b></div>`};
 D.forEach(([g,im,items])=>{const s=document.createElement('section');s.className='grp';
