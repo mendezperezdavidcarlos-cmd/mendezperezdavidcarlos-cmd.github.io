@@ -19,7 +19,7 @@ const D=[
 ['Mazapan',[['f','Frappé','#E8CDA0',58],cr,['t','Mazapán','#E9BE7C']]],
 ['Oreo',[['f','Galleta molida','#3A2A27',18],['f','Frappé','#E9E0D4',40],cr,['t','Galleta Oreo','#3A2A27']]]]],
 ['Bebidas',null,[
-['Smoothies',[['f','Yogurt','#F7C6D4',26],['f','Fruta','#E5638C',36],['t','Fruta fresca','#E5638C',7]]],
+['Smoothie de frutos rojos',[['f','Yogurt','#F7C6D4',26],['f','Frutos rojos','#C23B6B',36],['t','Frutos rojos frescos','#C23B6B',7]]],
 ['Secret Drink',[['f','???','#B79CE0',26],['f','???','#F2A3C4',26],ice,['f','???','#7FD6C8',18]]],['Chocomilk',[['f','Chocolate','#4A2B20',20],['f','Leche','#F4EADA',40],ice,['f','Chocomilk','#8A5436',28]]]]],
 ['Extras',null,[
 ['Ensaladas',[['v','Lechuga','#7DBB4B'],['o','Tomate','#E5503F'],['r','Pollo','#F0CF9A'],['a','Aguacate','#B7CF6B'],['z','Aderezo','#FFF7EA']],'sa','Ensalada'],
