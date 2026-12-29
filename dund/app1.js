@@ -2,7 +2,10 @@
 try{await Promise.all(Object.keys(C).map(async k=>{let s='';for(const n of C[k])s+=(await(await fetch('c/'+n+'.txt')).text()).trim();
 s=s.replace(/\{(\w+):(\d+)\}/g,(_,t,n)=>t.repeat(+n));
 document.documentElement.style.setProperty('--'+k,'url("data:image/png;base64,'+s+'")')}));document.documentElement.classList.add('ok')}catch(e){}})();
-const P={}; // Precios: agrega aquí, por nombre. Ej: P['Matcha Latte']={12:45,16:55}; P['Sándwich']=70;
+const P={ // Precios por nombre y tamaño. Ej: 'Matcha Latte':{12:70,16:75}; en comidas: 'Sándwich':70
+'Matcha Latte':{12:70,16:75},'Strawberry Matcha':{12:75,16:80},'Coconut Matcha':{12:75,16:80},'Vainilla Matcha':{12:70,16:75},
+'Cappuccino':{12:50,16:55},'Moka':{12:45,16:50},'Mazapan':{12:55,16:60},'Oreo':{12:55,16:60},
+'Smoothie de frutos rojos':{12:65,16:70}};
 const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
 const gp=(n,s)=>{const p=P[n];return p==null?null:typeof p=='object'?(p[s]??null):p};const F=n=>{const p=P[n];return n=='Secret Drink'?'$?':p==null?'$00.00':typeof p=='object'?Object.values(p).map(v=>'$'+v).join(' / '):'$'+p.toFixed(2)};
 const fr=['f','Frappé','#D9BC9B',40],ice=['i','Hielo'],cr=['c','Crema batida'];
