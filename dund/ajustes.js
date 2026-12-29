@@ -2,7 +2,7 @@
 const WA2='529514697587';// número de WhatsApp de la cafetería con lada de país, ej. '5219511234567'
 CUENTA.numero='5428785139230063';
 {const s=document.createElement('style');s.textContent='li small.tmp{font:italic 500 .72rem Jost,sans-serif;opacity:.8;white-space:nowrap}';document.head.appendChild(s)}
-MK.forEach(k=>k[1]=0);
+MK.length=0;MK.push(['Leche deslactosada',0],['Leche de avena',10],['Leche de almendra',10],['Leche de coco',10],['Leche de soya',10]);// la deslactosada viene incluida; las demás suman $10
 {const _u=upd;upd=function(){_u();if(cur.n=='Secret Drink')$('#pr').textContent=sz+' oz · $?'}}
 {const _d=draw;draw=function(){_d();document.querySelectorAll('#ci .ci').forEach(r=>{if(/Secret Drink/.test(r.querySelector('span').textContent))r.querySelector('b').textContent='$?'})}}
 upd();
