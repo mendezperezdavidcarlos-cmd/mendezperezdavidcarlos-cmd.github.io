@@ -3,6 +3,8 @@ const WA2='529514697587';// número de WhatsApp de la cafetería con lada de pa�
 CUENTA.numero='5428785139230063';
 {const s=document.createElement('style');s.textContent='li small.tmp{font:italic 500 .72rem Jost,sans-serif;opacity:.8;white-space:nowrap}';document.head.appendChild(s)}
 MK.forEach(k=>k[1]=0);
+{const _u=upd;upd=function(){_u();if(cur.n=='Secret Drink')$('#pr').textContent=sz+' oz · $?'}}
+{const _d=draw;draw=function(){_d();document.querySelectorAll('#ci .ci').forEach(r=>{if(/Secret Drink/.test(r.querySelector('span').textContent))r.querySelector('b').textContent='$?'})}}
 upd();
 $('#pay').hidden=true;
 $('#snd').textContent='Realizar pedido';
