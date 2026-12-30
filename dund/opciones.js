@@ -4,7 +4,7 @@ let dz=1,lc=0,last=null;
 {const s=document.createElement('style');s.textContent=`.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}.og{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}.og small{width:100%;opacity:.75;font-size:.85rem}.og button{font:500 .9rem Jost,sans-serif;color:var(--brown);background:none;border:2px solid var(--navy);border-radius:99px;padding:4px 12px;cursor:pointer}.og button.on{background:var(--brown);color:var(--cream)}`;document.head.appendChild(s);
 const o=document.createElement('div');o.className='opts';o.id='opts';$('.oc').before(o);
 o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)dz=+b.dataset.w;if(b.dataset.m)lc=+b.dataset.m;upd()}}
-const hasMilk=n=>n=='Nesquik'||['Matcha','Frappes'].includes(D.find(g=>g[2].some(i=>i[0]==n))[0]);
+const hasMilk=n=>n=='Nesquik'||n=='Latte frío'||['Matcha','Frappes'].includes(D.find(g=>g[2].some(i=>i[0]==n))[0]);
 const extra=(f,n,l)=>f||!hasMilk(n)?0:MK[l][1],opt=(f,n,d,l)=>f?'':[SW[d]].concat(hasMilk(n)?[MK[l][0]]:[]).join(', ');
 upd=function(){if(cur.n!==last){last=cur.n;dz=1;lc=0}
  const f=cur.food,m=!f&&hasMilk(cur.n),p=gp(cur.n,f?0:sz),ex=m?MK[lc][1]:0;
