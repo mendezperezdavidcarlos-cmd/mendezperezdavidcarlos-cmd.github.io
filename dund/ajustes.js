@@ -3,9 +3,14 @@ const WA2='529514697587';// número de WhatsApp de la cafetería con lada de pa�
 CUENTA.numero='5428785139230063';
 {const s=document.createElement('style');s.textContent='li small.tmp{font:italic 500 .72rem Jost,sans-serif;opacity:.8;white-space:nowrap}';document.head.appendChild(s)}
 MK.length=0;MK.push(['Leche deslactosada',0],['Leche de avena',10],['Leche de almendra',10],['Leche de coco',10],['Leche de soya',10]);// la deslactosada viene incluida; las demás suman $10
-{const _u=upd;upd=function(){if(cur.n=='Expreso')cur.food=true;_u();if(cur.n=='Secret Drink')$('#pr').textContent=sz+' oz · $?';document.querySelectorAll('#opts .og small').forEach(s=>{if(s.textContent=='Tipo de leche')s.textContent='Tipo de leche · $10 extra si no es deslactosada'})}}
-{const _d=draw;draw=function(){_d();document.querySelectorAll('#ci .ci').forEach(r=>{if(/Secret Drink/.test(r.querySelector('span').textContent))r.querySelector('b').textContent='$?'})}}
+{const _u=upd;upd=function(){if(cur.n=='Expreso')cur.food=true;_u();if(cur.n=='Secret Drink')$('#pr').textContent=sz+' oz · $??';document.querySelectorAll('#opts .og small').forEach(s=>{if(s.textContent=='Tipo de leche')s.textContent='Tipo de leche · $10 extra si no es deslactosada'})}}
+{const _d=draw;draw=function(){_d();document.querySelectorAll('#ci .ci').forEach(r=>{if(/Secret Drink/.test(r.querySelector('span').textContent))r.querySelector('b').textContent='$??'})}}
 upd();
+// Estilo del menú físico: precios en dos columnas, mascota sobre el logo y títulos 12oz / 16oz
+document.querySelectorAll('#menu .grp').forEach(g=>{
+ g.querySelectorAll('li button').forEach(b=>{const p=b.querySelector('b'),t=p.textContent.trim(),v=t==='$00.00'?[]:t.split(' / ');p.outerHTML='<span class="pp">'+v.map(x=>'<b>'+x+'</b>').join('')+'</span>'});
+ if(g.querySelector('h2').textContent!='Extras')g.querySelector('.gh').insertAdjacentHTML('afterend','<div class="cols"><span>12oz</span><span>16oz</span></div>')});
+$('header.hero').insertAdjacentHTML('afterbegin','<div class="fig s mascota"><i class="ch"></i><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>');
 $('#pay').hidden=true;
 $('#snd').textContent='Realizar pedido';
 $('#snd').onclick=$('#pay').onclick;
