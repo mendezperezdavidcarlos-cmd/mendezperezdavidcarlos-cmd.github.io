@@ -21,6 +21,8 @@ const D=[
 ['Mazapan',[['f','Frappé','#E8CDA0',58],cr,['t','Mazapán','#E9BE7C']]],
 ['Oreo',[['f','Galleta molida','#3A2A27',18],['f','Frappé','#E9E0D4',40],cr,['t','Galleta Oreo','#3A2A27']]]]],
 ['Bebidas',null,[
+['Latte frío',[['f','Leche','#F4EADA',50],ice,['f','Espresso','#5B3524',26]]],
+['Expreso',[['f','Espresso','#3B2218',20],['f','Crema','#C58B55',4]]],
 ['Smoothie de frutos rojos',[['f','Yogurt','#F7C6D4',26],['f','Frutos rojos','#C23B6B',36],['t','Frutos rojos frescos','#C23B6B',7]]],
 ['Secret Drink',[['f','???','#B79CE0',26],['f','???','#F2A3C4',26],ice,['f','???','#7FD6C8',18]]],['Nesquik',[['f','Polvo de Nesquik','#4A2B20',20],['f','Leche','#F4EADA',40],ice,['f','Nesquik','#8A5436',28]]]]],
 ['Extras',null,[
