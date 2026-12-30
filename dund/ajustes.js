@@ -3,7 +3,7 @@ const WA2='529514697587';// número de WhatsApp de la cafetería con lada de pa�
 CUENTA.numero='5428785139230063';
 {const s=document.createElement('style');s.textContent='li small.tmp{font:italic 500 .72rem Jost,sans-serif;opacity:.8;white-space:nowrap}';document.head.appendChild(s)}
 MK.length=0;MK.push(['Leche deslactosada',0],['Leche de avena',10],['Leche de almendra',10],['Leche de coco',10],['Leche de soya',10]);// la deslactosada viene incluida; las demás suman $10
-{const _u=upd;upd=function(){_u();if(cur.n=='Secret Drink')$('#pr').textContent=sz+' oz · $?';document.querySelectorAll('#opts .og small').forEach(s=>{if(s.textContent=='Tipo de leche')s.textContent='Tipo de leche · $10 extra si no es deslactosada'})}}
+{const _u=upd;upd=function(){if(cur.n=='Expreso')cur.food=true;_u();if(cur.n=='Secret Drink')$('#pr').textContent=sz+' oz · $?';document.querySelectorAll('#opts .og small').forEach(s=>{if(s.textContent=='Tipo de leche')s.textContent='Tipo de leche · $10 extra si no es deslactosada'})}}
 {const _d=draw;draw=function(){_d();document.querySelectorAll('#ci .ci').forEach(r=>{if(/Secret Drink/.test(r.querySelector('span').textContent))r.querySelector('b').textContent='$?'})}}
 upd();
 $('#pay').hidden=true;
