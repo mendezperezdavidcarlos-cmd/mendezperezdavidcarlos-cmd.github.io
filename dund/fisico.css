@@ -1,9 +1,9 @@
 :root{--cream:#E8DCC5;--brown:#8B5230}
 body{background:var(--cream)}
-header.hero{position:relative;max-width:980px;margin:0 auto;padding:clamp(64px,15vw,130px) 16px 6px;text-align:center}
+header.hero{position:relative;max-width:980px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px 6px;text-align:center}
 header.hero p{display:none}
 header.hero .logo{font-size:clamp(6.5rem,28vw,14rem);line-height:.88}
-header.hero .mascota{position:absolute;left:clamp(2%,7vw,9%);top:clamp(0px,1vw,10px);height:clamp(105px,23vw,190px)}
+header.hero .mascota{display:none}
 .wrap{display:flex;flex-direction:column;max-width:980px;padding:6px 18px 56px}
 #menu{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:38px clamp(24px,6vw,64px);margin-bottom:44px}
 #menu .grp{margin:0}
